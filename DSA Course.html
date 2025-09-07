@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" id="dark-theme">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" id="light-theme">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #ffffff; --bg-secondary: #f8f9fa; --text-primary: #333333;
+            --text-secondary: #666666; --border-color: #e1e5e9; --accent-color: #6366f1;
+            --code-bg: #f8f9fa; --sidebar-bg: #ffffff; --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] {
+            --bg-primary: #0d1117; --bg-secondary: #161b22; --text-primary: #e6edf3;
+            --text-secondary: #7d8590; --border-color: #30363d; --accent-color: #58a6ff;
+            --code-bg: #161b22; --sidebar-bg: #0d1117; --shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            line-height: 1.6; 
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .container { 
+            display: flex; 
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        
+        .sidebar { 
+            width: 280px; 
+            background-color: var(--sidebar-bg); 
+            border-right: 1px solid var(--border-color); 
+            position: fixed; 
+            height: 100vh; 
+            overflow-y: auto; 
+            box-shadow: var(--shadow); 
+            transition: transform 0.3s ease; 
+            z-index: 200;
+        }
+        
+        .main-content { 
+            flex: 1; 
+            margin-left: 280px; 
+            transition: margin-left 0.3s ease;
+            width: calc(100% - 280px);
+            max-width: calc(100vw - 280px);
+            overflow-x: hidden;
+        }
+        
+        .header { 
+            background-color: var(--sidebar-bg); 
+            border-bottom: 1px solid var(--border-color); 
+            padding: 1rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            box-shadow: var(--shadow);
+        }
+        
+        .theme-toggle { 
+            background: none; 
+            border: 2px solid var(--border-color); 
+            padding: 0.5rem 1rem; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            color: var(--text-primary); 
+            font-size: 0.9rem; 
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .theme-toggle:hover { background-color: var(--bg-secondary); }
+        
+        .mobile-menu-btn { 
+            display: none; 
+            background: none; 
+            border: 2px solid var(--border-color); 
+            padding: 0.5rem; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            color: var(--text-primary); 
+            font-size: 1.2rem; 
+            transition: all 0.2s ease;
+        }
+        .mobile-menu-btn:hover { background-color: var(--bg-secondary); }
+        
+        .mobile-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 150; 
+            opacity: 0; 
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .mobile-overlay.active { 
+            opacity: 1; 
+            pointer-events: auto;
+        }
+        
+        .content { 
+            padding: 2rem; 
+            max-width: 1200px; 
+            margin: 0 auto;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        h1 { 
+            font-size: clamp(1.8rem, 4vw, 2.5rem); 
+            margin-bottom: 1rem; 
+            color: var(--text-primary); 
+            border-bottom: 3px solid var(--accent-color); 
+            padding-bottom: 0.5rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        h2 { 
+            font-size: clamp(1.4rem, 3vw, 2rem); 
+            margin: 2rem 0 1rem 0; 
+            color: var(--text-primary); 
+            border-bottom: 2px solid var(--border-color); 
+            padding-bottom: 0.5rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        h3 { 
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem); 
+            margin: 1.5rem 0 1rem 0; 
+            color: var(--accent-color);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        p { 
+            margin-bottom: 1rem; 
+            color: var(--text-secondary);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
+        }
+        
+        .code-container { 
+            position: relative; 
+            margin: 1.5rem 0; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: var(--shadow);
+            max-width: 100%;
+        }
+        
+        .code-header { 
+            background-color: var(--bg-secondary); 
+            padding: 0.75rem 1rem; 
+            border-bottom: 1px solid var(--border-color); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .copy-btn { 
+            background: var(--accent-color); 
+            color: white; 
+            border: none; 
+            padding: 0.4rem 0.8rem; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 0.8rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover { opacity: 0.9; }
+        
+        pre[class*="language-"] { 
+            margin: 0 !important; 
+            padding: 1rem !important;
+            background: var(--code-bg) !important;
+            border: none !important;
+            border-radius: 0 !important;
+            font-size: clamp(0.75rem, 2vw, 0.9rem) !important;
+            line-height: 1.5 !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            white-space: pre !important;
+            word-wrap: normal !important;
+            max-width: 100% !important;
+            -webkit-overflow-scrolling: touch !important;
+            scrollbar-width: thin !important;
+            scrollbar-color: var(--accent-color) transparent !important;
+        }
+        
+        pre[class*="language-"]::-webkit-scrollbar {
+            height: 12px !important;
+        }
+        
+        pre[class*="language-"]::-webkit-scrollbar-track {
+            background: var(--bg-secondary) !important;
+            border-radius: 6px !important;
+        }
+        
+        pre[class*="language-"]::-webkit-scrollbar-thumb {
+            background: var(--accent-color) !important;
+            border-radius: 6px !important;
+        }
+        
+        pre[class*="language-"]::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary) !important;
+        }
+        
+        code[class*="language-"] { 
+            background: transparent !important;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
+            font-size: inherit !important;
+            color: inherit !important;
+            white-space: pre !important;
+            word-wrap: normal !important;
+            display: inline-block !important;
+            min-width: max-content !important;
+            width: auto !important;
+        }
+        
+        [data-theme="dark"] .token.comment, [data-theme="dark"] .token.prolog, [data-theme="dark"] .token.doctype, [data-theme="dark"] .token.cdata { color: #7d8590 !important; font-style: italic !important; }
+        [data-theme="dark"] .token.punctuation { color: #e6edf3 !important; }
+        [data-theme="dark"] .token.property, [data-theme="dark"] .token.tag, [data-theme="dark"] .token.boolean, [data-theme="dark"] .token.number, [data-theme="dark"] .token.constant, .token.symbol, .token.deleted { color: #ff7b72 !important; }
+        [data-theme="dark"] .token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #a5d6ff !important; }
+        [data-theme="dark"] .token.operator, [data-theme="dark"] .token.entity, [data-theme="dark"] .token.url, .language-css .token.string, .style .token.string { color: #79c0ff !important; }
+        [data-theme="dark"] .token.atrule, [data-theme="dark"] .token.attr-value, [data-theme="dark"] .token.keyword { color: #ff7b72 !important; }
+        [data-theme="dark"] .token.function, [data-theme="dark"] .token.class-name { color: #d2a8ff !important; }
+        [data-theme="dark"] .token.regex, [data-theme="dark"] .token.important, [data-theme="dark"] .token.variable { color: #ffa657 !important; }
+        
+        [data-theme="light"] .token.comment, [data-theme="light"] .token.prolog, [data-theme="light"] .token.doctype, [data-theme="light"] .token.cdata { color: #6a737d !important; }
+        [data-theme="light"] .token.punctuation { color: #24292e !important; }
+        [data-theme="light"] .token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted { color: #d73a49 !important; }
+        [data-theme="light"] .token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #032f62 !important; }
+        [data-theme="light"] .token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string { color: #24292e !important; }
+        [data-theme="light"] .token.atrule, .token.attr-value, .token.keyword { color: #d73a49 !important; }
+        [data-theme="light"] .token.function, .token.class-name { color: #6f42c1 !important; }
+        [data-theme="light"] .token.regex, [data-theme="light"] .token.important, [data-theme="light"] .token.variable { color: #e36209 !important; }
+        
+        .toc { padding: 1rem; }
+        .toc ul { list-style: none; }
+        .toc li { margin: 0.5rem 0; }
+        .toc a { 
+            color: var(--text-secondary); 
+            text-decoration: none; 
+            display: block; 
+            padding: 0.5rem; 
+            border-radius: 6px; 
+            transition: all 0.2s ease; 
+            font-size: 0.9rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .toc a:hover { background-color: var(--bg-secondary); color: var(--accent-color); }
+        
+        @media (max-width: 767px) { 
+            .sidebar { 
+                transform: translateX(-100%);
+                width: 85vw;
+                max-width: 320px;
+            }
+            .sidebar.mobile-open { transform: translateX(0); }
+            .main-content { 
+                margin-left: 0;
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: auto;
+            }
+            .mobile-menu-btn { display: block; }
+            .mobile-overlay { display: block; }
+            .header { 
+                padding: 0.75rem 1rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .content { 
+                padding: 1rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .theme-toggle {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+            .code-header {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+            .copy-btn {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.7rem;
+            }
+            pre[class*="language-"] {
+                padding: 0.75rem !important;
+                font-size: 0.75rem !important;
+            }
+            pre[class*="language-"]::-webkit-scrollbar {
+                height: 10px !important;
+            }
+            .toc {
+                padding: 0.75rem;
+            }
+            .toc a {
+                font-size: 0.8rem;
+                padding: 0.4rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            h3 { font-size: 1.1rem; }
+            .content { padding: 0.75rem; }
+            .header { padding: 0.5rem; }
+            .sidebar { width: 90vw; }
+            pre[class*="language-"] {
+                font-size: 0.7rem !important;
+                padding: 0.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+    
+    <div class="container">
+        <nav class="sidebar" id="sidebar">
+            <div class="toc">
+                <h3 style="padding: 0.5rem; color: var(--text-primary);">Table of Contents</h3>
+                <ul id="toc-list"></ul>
+            </div>
+        </nav>
+        <main class="main-content">
+            <header class="header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <h2 style="margin: 0; color: var(--text-primary);">Documentation</h2>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">🌙 Dark Mode</button>
+            </header>
+            <div class="content" id="content">
+<h2 id="the-ultimate-dsa-mastery-course-from-zero-to-world-class-expert">The Ultimate DSA Mastery Course: From Zero to World-Class Expert</h2>
+<h1 id="by-harsh-patel">by Harsh Patel</h1>
+
+<h2 id="-can-you-master-dsa-with-javascript-absolutely-yes-">**Can You Master DSA with JavaScript? ABSOLUTELY YES!**</h2>
+
+<p><strong>JavaScript is 100% viable for DSA mastery</strong> - here's why the other AIs gave you basic answers:</p>
+
+<h3 id="javascript-s-dsa-advantages-">JavaScript's DSA Advantages:</h3>
+
+<p>- <strong>FAANG-Ready</strong>: Google, Meta, Netflix accept JavaScript in interviews</p>
+<p>- <strong>Modern Engine Performance</strong>: V8 engine optimization rivals compiled languages for most DSA problems</p>
+<p>- <strong>Rich Ecosystem</strong>: Node.js provides all necessary data structures</p>
+<p>- <strong>Real-World Relevance</strong>: You'll use these skills in actual web development</p>
+<p>- <strong>LeetCode Support</strong>: Full JavaScript support with built-in libraries for advanced structures</p>
+
+
+<h3 id="the-javascript-dsa-reality-check-">The JavaScript DSA Reality Check:</h3>
+
+<p>- <strong>Missing Native Structures</strong>: No built-in Heap/PriorityQueue (but LeetCode provides them)</p>
+<p>- <strong>Performance</strong>: 95% of problems have no performance difference vs Python/Java</p>
+<p>- <strong>Memory Management</strong>: Automatic garbage collection (pro and con)</p>
+<p>- <strong>Flexibility</strong>: Dynamic typing speeds up prototyping but requires discipline</p>
+
+
+<p>---</p>
+
+<h2 id="-the-world-s-most-comprehensive-dsa-course-architecture-by-harsh-patel-">**The World's Most Comprehensive DSA Course Architecture by Harsh Patel**</h2>
+
+<h3 id="-phase-0-foundation-mindset-week-1-">**Phase 0: Foundation & Mindset (Week 1)**</h3>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">plaintext</span>
+        <button class="copy-btn" data-code="%F0%9F%8E%AF%20Goal%3A%20Build%20unshakeable%20fundamentals%0A%F0%9F%93%9A%20JavaScript-specific%20setup%0A%F0%9F%94%A7%20Performance%20profiling%20tools%0A%F0%9F%92%A1%20Big%20O%20intuition%20with%20real%20examples%0A">Copy</button>
+    </div>
+    <pre><code class="language-plaintext">🎯 Goal: Build unshakeable fundamentals
+📚 JavaScript-specific setup
+🔧 Performance profiling tools
+💡 Big O intuition with real examples
+</code></pre>
+</div>
+
+<p><strong>Daily Structure:</strong></p>
+
+<p>- <strong>Day 1-2</strong>: Environment setup, complexity analysis mastery</p>
+<p>- <strong>Day 3-4</strong>: JavaScript engine internals, memory model</p>
+<p>- <strong>Day 5-7</strong>: Problem-solving frameworks, debugging techniques</p>
+
+
+<p>---</p>
+
+<h3 id="-phase-1-core-data-structures-mastery-weeks-2-8-">**Phase 1: Core Data Structures Mastery (Weeks 2-8)**</h3>
+
+<p>#### <strong>Week 2-3: Arrays & Strings (The Foundation)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Master%20these%20patterns%3A%0A-%20Two%20Pointers%20(collision%2C%20same%20direction)%0A-%20Sliding%20Window%20(fixed%2C%20variable)%0A-%20Prefix%20Sums%20%26%20Difference%20Arrays%0A-%20In-place%20algorithms%0A-%20String%20manipulation%20%26%20parsing%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Master these patterns:
+- Two Pointers (collision, same direction)
+- Sliding Window (fixed, variable)
+- Prefix Sums & Difference Arrays
+- In-place algorithms
+- String manipulation & parsing
+</code></pre>
+</div>
+
+<p><strong>JavaScript-Specific Focus:</strong></p>
+
+<p>- Array methods performance (`push` vs `unshift`)</p>
+<p>- String immutability implications</p>
+<p>- Memory optimization techniques</p>
+<p>- TypedArrays for performance-critical code</p>
+
+
+<p>#### <strong>Week 4: Linked Lists (Pointer Mastery)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Implement%20from%20scratch%3A%0Aclass%20ListNode%20%7B%0A%20%20%20%20constructor(val%2C%20next%20%3D%20null)%20%7B%0A%20%20%20%20%20%20%20%20this.val%20%3D%20val%3B%0A%20%20%20%20%20%20%20%20this.next%20%3D%20next%3B%0A%20%20%20%20%7D%0A%7D%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Implement from scratch:
+class ListNode {
+    constructor(val, next = null) {
+        this.val = val;
+        this.next = next;
+    }
+}
+</code></pre>
+</div>
+
+<p><strong>Advanced Patterns:</strong></p>
+
+<p>- Floyd's Cycle Detection</p>
+<p>- Dummy node techniques</p>
+<p>- Recursive vs iterative approaches</p>
+<p>- Memory leak prevention</p>
+
+
+<p>#### <strong>Week 5: Stacks & Queues (LIFO/FIFO Mastery)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20JavaScript%20implementations%3A%0A-%20Array-based%20(simple%20but%20O(n)%20dequeue)%0A-%20Linked%20List-based%20(optimal)%0A-%20Circular%20buffer%20(advanced)%0A-%20Monotonic%20stack%2Fqueue%20patterns%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// JavaScript implementations:
+- Array-based (simple but O(n) dequeue)
+- Linked List-based (optimal)
+- Circular buffer (advanced)
+- Monotonic stack/queue patterns
+</code></pre>
+</div>
+
+<p>#### <strong>Week 6-7: Hash Tables & Sets</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Master%20collision%20handling%3A%0A-%20Map%20vs%20Object%20performance%0A-%20Custom%20hash%20functions%0A-%20Load%20factor%20optimization%0A-%20Consistent%20hashing%20(distributed%20systems)%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Master collision handling:
+- Map vs Object performance
+- Custom hash functions
+- Load factor optimization
+- Consistent hashing (distributed systems)
+</code></pre>
+</div>
+
+<p>#### <strong>Week 8: Trees (Hierarchical Thinking)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Complete%20tree%20mastery%3A%0A-%20Binary%20Tree%20traversals%20(6%20methods)%0A-%20BST%20operations%20%26%20balancing%0A-%20Tree%20construction%20from%20traversals%0A-%20Path%20algorithms%20%26%20LCA%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Complete tree mastery:
+- Binary Tree traversals (6 methods)
+- BST operations & balancing
+- Tree construction from traversals
+- Path algorithms & LCA
+</code></pre>
+</div>
+
+<p>---</p>
+
+<h3 id="-phase-2-advanced-structures-weeks-9-14-">**Phase 2: Advanced Structures (Weeks 9-14)**</h3>
+
+<p>#### <strong>Week 9-10: Heaps & Priority Queues</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20JavaScript%20heap%20implementation%3A%0Aclass%20MinHeap%20%7B%0A%20%20%20%20constructor()%20%7B%0A%20%20%20%20%20%20%20%20this.heap%20%3D%20%5B%5D%3B%0A%20%20%20%20%7D%0A%20%20%20%20%0A%20%20%20%20%2F%2F%20Implement%20all%20operations%0A%20%20%20%20insert(val)%20%7B%20%2F*%20O(log%20n)%20*%2F%20%7D%0A%20%20%20%20extractMin()%20%7B%20%2F*%20O(log%20n)%20*%2F%20%7D%0A%20%20%20%20heapify()%20%7B%20%2F*%20O(n)%20*%2F%20%7D%0A%7D%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// JavaScript heap implementation:
+class MinHeap {
+    constructor() {
+        this.heap = [];
+    }
+    
+    // Implement all operations
+    insert(val) { /* O(log n) */ }
+    extractMin() { /* O(log n) */ }
+    heapify() { /* O(n) */ }
+}
+</code></pre>
+</div>
+
+<p>#### <strong>Week 11-12: Graphs (Network Thinking)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Master%20representations%3A%0A-%20Adjacency%20List%20(preferred)%0A-%20Adjacency%20Matrix%20(dense%20graphs)%0A-%20Edge%20List%20(specific%20algorithms)%0A%0A%2F%2F%20Core%20algorithms%3A%0A-%20DFS%2FBFS%20(iterative%20%26%20recursive)%0A-%20Topological%20Sort%20(Kahn's%20%26%20DFS)%0A-%20Shortest%20Path%20(Dijkstra%2C%20Bellman-Ford)%0A-%20MST%20(Kruskal%2C%20Prim)%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Master representations:
+- Adjacency List (preferred)
+- Adjacency Matrix (dense graphs)
+- Edge List (specific algorithms)
+
+// Core algorithms:
+- DFS/BFS (iterative & recursive)
+- Topological Sort (Kahn's & DFS)
+- Shortest Path (Dijkstra, Bellman-Ford)
+- MST (Kruskal, Prim)
+</code></pre>
+</div>
+
+<p>#### <strong>Week 13-14: Advanced Trees</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Specialized%20trees%3A%0A-%20Trie%20(prefix%20trees)%0A-%20Segment%20Trees%20(range%20queries)%0A-%20Fenwick%20Trees%20(Binary%20Indexed%20Trees)%0A-%20AVL%2FRed-Black%20(self-balancing)%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Specialized trees:
+- Trie (prefix trees)
+- Segment Trees (range queries)
+- Fenwick Trees (Binary Indexed Trees)
+- AVL/Red-Black (self-balancing)
+</code></pre>
+</div>
+
+<p>---</p>
+
+<h3 id="-phase-3-algorithmic-paradigms-weeks-15-20-">**Phase 3: Algorithmic Paradigms (Weeks 15-20)**</h3>
+
+<p>#### <strong>Week 15-16: Dynamic Programming (The Game Changer)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20DP%20Mastery%20Framework%3A%0A1.%20Identify%20overlapping%20subproblems%0A2.%20Define%20state%20%26%20transitions%0A3.%20Memoization%20%E2%86%92%20Tabulation%0A4.%20Space%20optimization%0A5.%20Advanced%3A%20Matrix%20exponentiation%2C%20DP%20on%20trees%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// DP Mastery Framework:
+1. Identify overlapping subproblems
+2. Define state & transitions
+3. Memoization → Tabulation
+4. Space optimization
+5. Advanced: Matrix exponentiation, DP on trees
+</code></pre>
+</div>
+
+<p><strong>DP Categories:</strong></p>
+
+<p>- Linear DP (1D problems)</p>
+<p>- Grid DP (2D problems)</p>
+<p>- Interval DP (range problems)</p>
+<p>- Tree DP (hierarchical problems)</p>
+<p>- Bitmask DP (subset problems)</p>
+
+
+<p>#### <strong>Week 17: Backtracking (Systematic Search)</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Master%20template%3A%0Afunction%20backtrack(path%2C%20choices)%20%7B%0A%20%20%20%20if%20(isComplete(path))%20%7B%0A%20%20%20%20%20%20%20%20result.push(%5B...path%5D)%3B%0A%20%20%20%20%20%20%20%20return%3B%0A%20%20%20%20%7D%0A%20%20%20%20%0A%20%20%20%20for%20(let%20choice%20of%20choices)%20%7B%0A%20%20%20%20%20%20%20%20if%20(isValid(choice))%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20path.push(choice)%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20backtrack(path%2C%20getNextChoices())%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20path.pop()%3B%20%2F%2F%20backtrack%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Master template:
+function backtrack(path, choices) {
+    if (isComplete(path)) {
+        result.push([...path]);
+        return;
+    }
+    
+    for (let choice of choices) {
+        if (isValid(choice)) {
+            path.push(choice);
+            backtrack(path, getNextChoices());
+            path.pop(); // backtrack
+        }
+    }
+}
+</code></pre>
+</div>
+
+<p>#### <strong>Week 18-19: Greedy Algorithms</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Greedy%20strategy%20patterns%3A%0A-%20Activity%20selection%0A-%20Huffman%20coding%0A-%20Fractional%20knapsack%0A-%20Minimum%20spanning%20tree%0A-%20Interval%20scheduling%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Greedy strategy patterns:
+- Activity selection
+- Huffman coding
+- Fractional knapsack
+- Minimum spanning tree
+- Interval scheduling
+</code></pre>
+</div>
+
+<p>#### <strong>Week 20: Advanced Graph Algorithms</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Competition-level%20algorithms%3A%0A-%20Strongly%20Connected%20Components%20(Tarjan's%2C%20Kosaraju's)%0A-%20Bridges%20%26%20Articulation%20Points%0A-%20Network%20Flow%20(Ford-Fulkerson%2C%20Dinic's)%0A-%20Bipartite%20Matching%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Competition-level algorithms:
+- Strongly Connected Components (Tarjan's, Kosaraju's)
+- Bridges & Articulation Points
+- Network Flow (Ford-Fulkerson, Dinic's)
+- Bipartite Matching
+</code></pre>
+</div>
+
+<p>---</p>
+
+<h3 id="-phase-4-competitive-programming-system-design-weeks-21-28-">**Phase 4: Competitive Programming & System Design (Weeks 21-28)**</h3>
+
+<p>#### <strong>Week 21-22: Advanced Data Structures</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Competition%20essentials%3A%0A-%20Disjoint%20Set%20Union%20(Union-Find)%0A-%20Sparse%20Table%20(range%20minimum%20queries)%0A-%20Heavy-Light%20Decomposition%0A-%20Persistent%20Data%20Structures%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Competition essentials:
+- Disjoint Set Union (Union-Find)
+- Sparse Table (range minimum queries)
+- Heavy-Light Decomposition
+- Persistent Data Structures
+</code></pre>
+</div>
+
+<p>#### <strong>Week 23-24: Mathematical Algorithms</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Number%20theory%20%26%20combinatorics%3A%0A-%20Prime%20algorithms%20(Sieve%20of%20Eratosthenes)%0A-%20Modular%20arithmetic%0A-%20Fast%20exponentiation%0A-%20Chinese%20Remainder%20Theorem%0A-%20Combinatorial%20game%20theory%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Number theory & combinatorics:
+- Prime algorithms (Sieve of Eratosthenes)
+- Modular arithmetic
+- Fast exponentiation
+- Chinese Remainder Theorem
+- Combinatorial game theory
+</code></pre>
+</div>
+
+<p>#### <strong>Week 25-26: String Algorithms</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Advanced%20string%20processing%3A%0A-%20KMP%20(pattern%20matching)%0A-%20Rabin-Karp%20(rolling%20hash)%0A-%20Z-algorithm%0A-%20Suffix%20arrays%20%26%20trees%0A-%20Manacher's%20algorithm%20(palindromes)%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Advanced string processing:
+- KMP (pattern matching)
+- Rabin-Karp (rolling hash)
+- Z-algorithm
+- Suffix arrays & trees
+- Manacher's algorithm (palindromes)
+</code></pre>
+</div>
+
+<p>#### <strong>Week 27-28: System Design Integration</strong></p>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Apply%20DSA%20to%20real%20systems%3A%0A-%20Database%20indexing%20(B-trees%2C%20LSM%20trees)%0A-%20Caching%20strategies%20(LRU%2C%20LFU)%0A-%20Load%20balancing%20algorithms%0A-%20Distributed%20consensus%20(Raft%2C%20Paxos%20concepts)%0A-%20Rate%20limiting%20algorithms%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Apply DSA to real systems:
+- Database indexing (B-trees, LSM trees)
+- Caching strategies (LRU, LFU)
+- Load balancing algorithms
+- Distributed consensus (Raft, Paxos concepts)
+- Rate limiting algorithms
+</code></pre>
+</div>
+
+<p>---</p>
+
+<h2 id="-the-javascript-specific-optimization-guide-">**The JavaScript-Specific Optimization Guide**</h2>
+
+<h3 id="-performance-optimization-techniques-">**Performance Optimization Techniques:**</h3>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%201.%20Memory-efficient%20array%20operations%0Aconst%20efficientReverse%20%3D%20(arr)%20%3D%3E%20%7B%0A%20%20%20%20let%20left%20%3D%200%2C%20right%20%3D%20arr.length%20-%201%3B%0A%20%20%20%20while%20(left%20%3C%20right)%20%7B%0A%20%20%20%20%20%20%20%20%5Barr%5Bleft%5D%2C%20arr%5Bright%5D%5D%20%3D%20%5Barr%5Bright%5D%2C%20arr%5Bleft%5D%5D%3B%0A%20%20%20%20%20%20%20%20left%2B%2B%3B%0A%20%20%20%20%20%20%20%20right--%3B%0A%20%20%20%20%7D%0A%20%20%20%20return%20arr%3B%0A%7D%3B%0A%0A%2F%2F%202.%20Avoid%20array%20methods%20in%20hot%20paths%0A%2F%2F%20BAD%3A%20arr.push(...otherArr)%20-%20creates%20intermediate%20array%0A%2F%2F%20GOOD%3A%20for%20(const%20item%20of%20otherArr)%20arr.push(item)%0A%0A%2F%2F%203.%20Use%20Map%20for%20better%20performance%20than%20Object%0Aconst%20cache%20%3D%20new%20Map()%3B%20%2F%2F%20O(1)%20operations%20guaranteed%0A%0A%2F%2F%204.%20Leverage%20TypedArrays%20for%20numerical%20computations%0Aconst%20buffer%20%3D%20new%20Int32Array(1000000)%3B%20%2F%2F%20Better%20performance%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// 1. Memory-efficient array operations
+const efficientReverse = (arr) =&gt; {
+    let left = 0, right = arr.length - 1;
+    while (left &lt; right) {
+        [arr[left], arr[right]] = [arr[right], arr[left]];
+        left++;
+        right--;
+    }
+    return arr;
+};
+
+// 2. Avoid array methods in hot paths
+// BAD: arr.push(...otherArr) - creates intermediate array
+// GOOD: for (const item of otherArr) arr.push(item)
+
+// 3. Use Map for better performance than Object
+const cache = new Map(); // O(1) operations guaranteed
+
+// 4. Leverage TypedArrays for numerical computations
+const buffer = new Int32Array(1000000); // Better performance
+</code></pre>
+</div>
+
+<h3 id="-javascript-engine-optimizations-">**JavaScript Engine Optimizations:**</h3>
+
+<p>- <strong>V8 Hidden Classes</strong>: Keep object shapes consistent</p>
+<p>- <strong>Inline Caching</strong>: Use monomorphic functions</p>
+<p>- <strong>Escape Analysis</strong>: Prefer local variables</p>
+<p>- <strong>JIT Compilation</strong>: Write predictable code patterns</p>
+
+
+<p>---</p>
+
+<h2 id="-the-ultimate-practice-strategy-">**The Ultimate Practice Strategy**</h2>
+
+<h3 id="-daily-routine-2-3-hours-">**Daily Routine (2-3 hours):**</h3>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">plaintext</span>
+        <button class="copy-btn" data-code="%F0%9F%8C%85%20Morning%20(45%20min)%3A%20Theory%20%2B%20Implementation%0A%F0%9F%8C%9E%20Afternoon%20(60%20min)%3A%20Problem%20solving%20(2-3%20problems)%0A%F0%9F%8C%99%20Evening%20(30%20min)%3A%20Review%20%2B%20Optimization%0A">Copy</button>
+    </div>
+    <pre><code class="language-plaintext">🌅 Morning (45 min): Theory + Implementation
+🌞 Afternoon (60 min): Problem solving (2-3 problems)
+🌙 Evening (30 min): Review + Optimization
+</code></pre>
+</div>
+
+<h3 id="-weekly-milestones-">**Weekly Milestones:**</h3>
+
+<p>- <strong>Week 1-8</strong>: 5-8 problems/week (focus on understanding)</p>
+<p>- <strong>Week 9-16</strong>: 10-15 problems/week (pattern recognition)</p>
+<p>- <strong>Week 17-24</strong>: 15-25 problems/week (speed + accuracy)</p>
+<p>- <strong>Week 25-28</strong>: 20-30 problems/week + contests</p>
+
+
+<h3 id="-problem-selection-strategy-">**Problem Selection Strategy:**</h3>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="const%20problemDistribution%20%3D%20%7B%0A%20%20%20%20easy%3A%2030%2C%20%20%20%20%20%20%2F%2F%20Build%20confidence%0A%20%20%20%20medium%3A%2060%2C%20%20%20%20%2F%2F%20Core%20interview%20level%0A%20%20%20%20hard%3A%2010%20%20%20%20%20%20%20%2F%2F%20Stretch%20goals%0A%7D%3B%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">const problemDistribution = {
+    easy: 30,      // Build confidence
+    medium: 60,    // Core interview level
+    hard: 10       // Stretch goals
+};
+</code></pre>
+</div>
+
+<p>---</p>
+
+<h2 id="-advanced-javascript-dsa-patterns-">**Advanced JavaScript DSA Patterns**</h2>
+
+<h3 id="-1-functional-programming-patterns-">**1. Functional Programming Patterns:**</h3>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Immutable%20data%20structures%0Aconst%20updateNestedObject%20%3D%20(obj%2C%20path%2C%20value)%20%3D%3E%20%7B%0A%20%20%20%20const%20%5Bhead%2C%20...tail%5D%20%3D%20path%3B%0A%20%20%20%20return%20tail.length%20%3D%3D%3D%200%20%0A%20%20%20%20%20%20%20%20%3F%20%7B%20...obj%2C%20%5Bhead%5D%3A%20value%20%7D%0A%20%20%20%20%20%20%20%20%3A%20%7B%20...obj%2C%20%5Bhead%5D%3A%20updateNestedObject(obj%5Bhead%5D%2C%20tail%2C%20value)%20%7D%3B%0A%7D%3B%0A%0A%2F%2F%20Memoization%20with%20closures%0Aconst%20memoize%20%3D%20(fn)%20%3D%3E%20%7B%0A%20%20%20%20const%20cache%20%3D%20new%20Map()%3B%0A%20%20%20%20return%20(...args)%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20const%20key%20%3D%20JSON.stringify(args)%3B%0A%20%20%20%20%20%20%20%20if%20(cache.has(key))%20return%20cache.get(key)%3B%0A%20%20%20%20%20%20%20%20const%20result%20%3D%20fn(...args)%3B%0A%20%20%20%20%20%20%20%20cache.set(key%2C%20result)%3B%0A%20%20%20%20%20%20%20%20return%20result%3B%0A%20%20%20%20%7D%3B%0A%7D%3B%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Immutable data structures
+const updateNestedObject = (obj, path, value) =&gt; {
+    const [head, ...tail] = path;
+    return tail.length === 0 
+        ? { ...obj, [head]: value }
+        : { ...obj, [head]: updateNestedObject(obj[head], tail, value) };
+};
+
+// Memoization with closures
+const memoize = (fn) =&gt; {
+    const cache = new Map();
+    return (...args) =&gt; {
+        const key = JSON.stringify(args);
+        if (cache.has(key)) return cache.get(key);
+        const result = fn(...args);
+        cache.set(key, result);
+        return result;
+    };
+};
+</code></pre>
+</div>
+
+<h3 id="-2-async-algorithm-patterns-">**2. Async Algorithm Patterns:**</h3>
+
+
+<div class="code-container">
+    <div class="code-header">
+        <span class="code-language">javascript</span>
+        <button class="copy-btn" data-code="%2F%2F%20Parallel%20processing%20with%20Promise.all%0Aconst%20parallelBFS%20%3D%20async%20(graph%2C%20sources)%20%3D%3E%20%7B%0A%20%20%20%20const%20promises%20%3D%20sources.map(source%20%3D%3E%20bfsAsync(graph%2C%20source))%3B%0A%20%20%20%20return%20Promise.all(promises)%3B%0A%7D%3B%0A%0A%2F%2F%20Rate-limited%20API%20calls%0Aconst%20rateLimitedFetch%20%3D%20(urls%2C%20limit%20%3D%205)%20%3D%3E%20%7B%0A%20%20%20%20return%20new%20Promise((resolve)%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20const%20results%20%3D%20%5B%5D%3B%0A%20%20%20%20%20%20%20%20let%20completed%20%3D%200%3B%0A%20%20%20%20%20%20%20%20let%20index%20%3D%200%3B%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20const%20processNext%20%3D%20async%20()%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20(index%20%3E%3D%20urls.length)%20return%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20const%20currentIndex%20%3D%20index%2B%2B%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%20%20%20%20try%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20results%5BcurrentIndex%5D%20%3D%20await%20fetch(urls%5BcurrentIndex%5D)%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%20catch%20(error)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20results%5BcurrentIndex%5D%20%3D%20error%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%20%20%20%20completed%2B%2B%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20(completed%20%3D%3D%3D%20urls.length)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resolve(results)%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20processNext()%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%3B%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%2F%2F%20Start%20initial%20batch%0A%20%20%20%20%20%20%20%20for%20(let%20i%20%3D%200%3B%20i%20%3C%20Math.min(limit%2C%20urls.length)%3B%20i%2B%2B)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20processNext()%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D)%3B%0A%7D%3B%0A">Copy</button>
+    </div>
+    <pre><code class="language-javascript">// Parallel processing with Promise.all
+const parallelBFS = async (graph, sources) =&gt; {
+    const promises = sources.map(source =&gt; bfsAsync(graph, source));
+    return Promise.all(promises);
+};
+
+// Rate-limited API calls
+const rateLimitedFetch = (urls, limit = 5) =&gt; {
+    return new Promise((resolve) =&gt; {
+        const results = [];
+        let completed = 0;
+        let index = 0;
+        
+        const processNext = async () =&gt; {
+            if (index &gt;= urls.length) return;
+            const currentIndex = index++;
+            
+            try {
+                results[currentIndex] = await fetch(urls[currentIndex]);
+            } catch (error) {
+                results[currentIndex] = error;
+            }
+            
+            completed++;
+            if (completed === urls.length) {
+                resolve(results);
+            } else {
+                processNext();
+            }
+        };
+        
+        // Start initial batch
+        for (let i = 0; i &lt; Math.min(limit, urls.length); i++) {
+            processNext();
+        }
+    });
+};
+</code></pre>
+</div>
+
+<p>---</p>
+
+<h2 id="-interview-preparation-roadmap-">**Interview Preparation Roadmap**</h2>
+
+<h3 id="-month-1-2-foundation-building-">**Month 1-2: Foundation Building**</h3>
+
+<p>- Master basic data structures</p>
+<p>- Solve 100+ easy problems</p>
+<p>- Focus on clean, readable code</p>
+
+
+<h3 id="-month-3-4-pattern-recognition-">**Month 3-4: Pattern Recognition**</h3>
+
+<p>- Learn 15+ problem-solving patterns</p>
+<p>- Solve 150+ medium problems</p>
+<p>- Practice explaining solutions</p>
+
+
+<h3 id="-month-5-6-advanced-topics-">**Month 5-6: Advanced Topics**</h3>
+
+<p>- System design basics</p>
+<p>- 50+ hard problems</p>
+<p>- Mock interviews weekly</p>
+
+
+<h3 id="-month-7-mastery-specialization-">**Month 7+: Mastery & Specialization**</h3>
+
+<p>- Competitive programming</p>
+<p>- Open source contributions</p>
+<p>- Teaching others (best way to solidify knowledge)</p>
+
+
+<p>---</p>
+
+<h2 id="-resources-tools-ecosystem-">**Resources & Tools Ecosystem**</h2>
+
+<h3 id="-essential-platforms-">**Essential Platforms:**</h3>
+
+<p>1. <strong>LeetCode</strong> - Primary practice platform</p>
+<p>2. <strong>Codeforces</strong> - Competitive programming</p>
+<p>3. <strong>AtCoder</strong> - Algorithm contests</p>
+<p>4. <strong>HackerRank</strong> - Skill assessment</p>
+<p>5. <strong>GeeksforGeeks</strong> - Theory and explanations</p>
+
+
+<h3 id="-javascript-specific-resources-">**JavaScript-Specific Resources:**</h3>
+
+<p>1. <strong>Node.js Documentation</strong> - Built-in data structures</p>
+<p>2. <strong>V8 Blog</strong> - Engine optimization insights</p>
+<p>3. <strong>JavaScript.info</strong> - Advanced language features</p>
+<p>4. <strong>MDN Web Docs</strong> - Comprehensive API reference</p>
+
+
+<h3 id="-visualization-tools-">**Visualization Tools:**</h3>
+
+<p>1. <strong>VisuAlgo</strong> - Algorithm animations</p>
+<p>2. <strong>Algorithm Visualizer</strong> - Interactive demonstrations</p>
+<p>3. <strong>LeetCode Playground</strong> - Code testing environment</p>
+
+
+<p>---</p>
+
+<h2 id="-success-metrics-milestones-">**Success Metrics & Milestones**</h2>
+
+<h3 id="-technical-milestones-">**Technical Milestones:**</h3>
+
+<p>- ✅ Implement all basic data structures from scratch</p>
+<p>- ✅ Solve 300+ LeetCode problems (varied difficulty)</p>
+<p>- ✅ Complete 10+ system design case studies</p>
+<p>- ✅ Participate in 20+ coding contests</p>
+<p>- ✅ Build 3+ DSA-heavy projects</p>
+
+
+<h3 id="-performance-benchmarks-">**Performance Benchmarks:**</h3>
+
+<p>- <strong>Speed</strong>: Solve medium problems in 20-30 minutes</p>
+<p>- <strong>Accuracy</strong>: 90%+ first-attempt success rate</p>
+<p>- <strong>Optimization</strong>: Identify optimal solutions consistently</p>
+<p>- <strong>Communication</strong>: Explain complex algorithms clearly</p>
+
+
+<p>---</p>
+
+<h2 id="-beyond-the-course-continuous-growth-">**Beyond the Course: Continuous Growth**</h2>
+
+<h3 id="-advanced-specializations-">**Advanced Specializations:**</h3>
+
+<p>1. <strong>Competitive Programming</strong>: IOI, ICPC level</p>
+<p>2. <strong>Research</strong>: Algorithm design and analysis</p>
+<p>3. <strong>Industry</strong>: System architecture and optimization</p>
+<p>4. <strong>Teaching</strong>: Mentoring and content creation</p>
+
+
+<h3 id="-real-world-applications-">**Real-World Applications:**</h3>
+
+<p>- <strong>Web Performance</strong>: Optimize rendering algorithms</p>
+<p>- <strong>Data Processing</strong>: ETL pipeline optimization</p>
+<p>- <strong>Machine Learning</strong>: Feature engineering algorithms</p>
+<p>- <strong>Blockchain</strong>: Consensus algorithm implementation</p>
+
+
+<p>---</p>
+
+<p><strong>This course transforms you from a beginner to a world-class DSA expert in JavaScript. The key differentiator? We don't just teach algorithms - we teach algorithmic thinking, optimization mindset, and real-world application skills that make you invaluable in any technical role.</strong></p>
+
+<p><strong>Start today. Master tomorrow. Lead the future.</strong> 🚀</p>
+
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+        
+        // Initialize TOC
+        document.getElementById('toc-list').innerHTML = `<li><a href="#the-ultimate-dsa-mastery-course-from-zero-to-world-class-expert" class="h2-link">The Ultimate DSA Mastery Course: From Zero to World-Class Expert</a></li><li><a href="#by-harsh-patel" class="h1-link">by Harsh Patel</a></li><li><a href="#-can-you-master-dsa-with-javascript-absolutely-yes-" class="h2-link">**Can You Master DSA with JavaScript? ABSOLUTELY YES!**</a></li><li><a href="#javascript-s-dsa-advantages-" class="h3-link" style="padding-left: 1rem;">JavaScript's DSA Advantages:</a></li><li><a href="#the-javascript-dsa-reality-check-" class="h3-link" style="padding-left: 1rem;">The JavaScript DSA Reality Check:</a></li><li><a href="#-the-world-s-most-comprehensive-dsa-course-architecture-by-harsh-patel-" class="h2-link">**The World's Most Comprehensive DSA Course Architecture by Harsh Patel**</a></li><li><a href="#-phase-0-foundation-mindset-week-1-" class="h3-link" style="padding-left: 1rem;">**Phase 0: Foundation & Mindset (Week 1)**</a></li><li><a href="#-phase-1-core-data-structures-mastery-weeks-2-8-" class="h3-link" style="padding-left: 1rem;">**Phase 1: Core Data Structures Mastery (Weeks 2-8)**</a></li><li><a href="#-phase-2-advanced-structures-weeks-9-14-" class="h3-link" style="padding-left: 1rem;">**Phase 2: Advanced Structures (Weeks 9-14)**</a></li><li><a href="#-phase-3-algorithmic-paradigms-weeks-15-20-" class="h3-link" style="padding-left: 1rem;">**Phase 3: Algorithmic Paradigms (Weeks 15-20)**</a></li><li><a href="#-phase-4-competitive-programming-system-design-weeks-21-28-" class="h3-link" style="padding-left: 1rem;">**Phase 4: Competitive Programming & System Design (Weeks 21-28)**</a></li><li><a href="#-the-javascript-specific-optimization-guide-" class="h2-link">**The JavaScript-Specific Optimization Guide**</a></li><li><a href="#-performance-optimization-techniques-" class="h3-link" style="padding-left: 1rem;">**Performance Optimization Techniques:**</a></li><li><a href="#-javascript-engine-optimizations-" class="h3-link" style="padding-left: 1rem;">**JavaScript Engine Optimizations:**</a></li><li><a href="#-the-ultimate-practice-strategy-" class="h2-link">**The Ultimate Practice Strategy**</a></li><li><a href="#-daily-routine-2-3-hours-" class="h3-link" style="padding-left: 1rem;">**Daily Routine (2-3 hours):**</a></li><li><a href="#-weekly-milestones-" class="h3-link" style="padding-left: 1rem;">**Weekly Milestones:**</a></li><li><a href="#-problem-selection-strategy-" class="h3-link" style="padding-left: 1rem;">**Problem Selection Strategy:**</a></li><li><a href="#-advanced-javascript-dsa-patterns-" class="h2-link">**Advanced JavaScript DSA Patterns**</a></li><li><a href="#-1-functional-programming-patterns-" class="h3-link" style="padding-left: 1rem;">**1. Functional Programming Patterns:**</a></li><li><a href="#-2-async-algorithm-patterns-" class="h3-link" style="padding-left: 1rem;">**2. Async Algorithm Patterns:**</a></li><li><a href="#-interview-preparation-roadmap-" class="h2-link">**Interview Preparation Roadmap**</a></li><li><a href="#-month-1-2-foundation-building-" class="h3-link" style="padding-left: 1rem;">**Month 1-2: Foundation Building**</a></li><li><a href="#-month-3-4-pattern-recognition-" class="h3-link" style="padding-left: 1rem;">**Month 3-4: Pattern Recognition**</a></li><li><a href="#-month-5-6-advanced-topics-" class="h3-link" style="padding-left: 1rem;">**Month 5-6: Advanced Topics**</a></li><li><a href="#-month-7-mastery-specialization-" class="h3-link" style="padding-left: 1rem;">**Month 7+: Mastery & Specialization**</a></li><li><a href="#-resources-tools-ecosystem-" class="h2-link">**Resources & Tools Ecosystem**</a></li><li><a href="#-essential-platforms-" class="h3-link" style="padding-left: 1rem;">**Essential Platforms:**</a></li><li><a href="#-javascript-specific-resources-" class="h3-link" style="padding-left: 1rem;">**JavaScript-Specific Resources:**</a></li><li><a href="#-visualization-tools-" class="h3-link" style="padding-left: 1rem;">**Visualization Tools:**</a></li><li><a href="#-success-metrics-milestones-" class="h2-link">**Success Metrics & Milestones**</a></li><li><a href="#-technical-milestones-" class="h3-link" style="padding-left: 1rem;">**Technical Milestones:**</a></li><li><a href="#-performance-benchmarks-" class="h3-link" style="padding-left: 1rem;">**Performance Benchmarks:**</a></li><li><a href="#-beyond-the-course-continuous-growth-" class="h2-link">**Beyond the Course: Continuous Growth**</a></li><li><a href="#-advanced-specializations-" class="h3-link" style="padding-left: 1rem;">**Advanced Specializations:**</a></li><li><a href="#-real-world-applications-" class="h3-link" style="padding-left: 1rem;">**Real-World Applications:**</a></li>`;
+        
+        // Initialize theme from localStorage
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+        const themeButton = document.getElementById('theme-toggle');
+        themeButton.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        
+        // Set initial theme stylesheets
+        const lightTheme = document.getElementById('light-theme');
+        const darkTheme = document.getElementById('dark-theme');
+        if (savedTheme === 'dark') {
+            lightTheme.disabled = true;
+            darkTheme.disabled = false;
+        } else {
+            lightTheme.disabled = false;
+            darkTheme.disabled = true;
+        }
+        
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            const isOpen = sidebar.classList.contains('mobile-open');
+            
+            if (isOpen) {
+                sidebar.classList.remove('mobile-open');
+                overlay.classList.remove('active');
+            } else {
+                sidebar.classList.add('mobile-open');
+                overlay.classList.add('active');
+            }
+        }
+        
+        // Theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.getElementById('theme-toggle');
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            button.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+            localStorage.setItem('theme', newTheme);
+            
+            const lightTheme = document.getElementById('light-theme');
+            const darkTheme = document.getElementById('dark-theme');
+            if (newTheme === 'dark') {
+                lightTheme.disabled = true;
+                darkTheme.disabled = false;
+            } else {
+                lightTheme.disabled = false;
+                darkTheme.disabled = true;
+            }
+            
+            // Re-highlight code after theme change
+            setTimeout(() => {
+                if (typeof Prism !== 'undefined') {
+                    Prism.highlightAll();
+                }
+            }, 100);
+        }
+        
+        // Copy code functionality
+        function copyCode(text, button) {
+            // Modern clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    button.textContent = 'Copied!';
+                    button.style.background = '#10b981';
+                    setTimeout(() => {
+                        button.textContent = 'Copy';
+                        button.style.background = 'var(--accent-color)';
+                    }, 2000);
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(text, button);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text, button);
+            }
+        }
+        
+        // Fallback copy function for older browsers
+        function fallbackCopyTextToClipboard(text, button) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    button.textContent = 'Copied!';
+                    button.style.background = '#10b981';
+                    setTimeout(() => {
+                        button.textContent = 'Copy';
+                        button.style.background = 'var(--accent-color)';
+                    }, 2000);
+                } else {
+                    throw new Error('Copy command failed');
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                button.textContent = 'Copy failed';
+                button.style.background = '#ef4444';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.style.background = 'var(--accent-color)';
+                }, 2000);
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu button
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+            
+            // Theme toggle button
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', toggleTheme);
+            }
+            
+            // Copy buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('copy-btn')) {
+                    const encodedCode = e.target.getAttribute('data-code');
+                    if (encodedCode) {
+                        const code = decodeURIComponent(encodedCode);
+                        copyCode(code, e.target);
+                    }
+                }
+            });
+            
+            // Overlay and TOC link clicks
+            const overlay = document.getElementById('mobile-overlay');
+            if (overlay) {
+                overlay.addEventListener('click', function() {
+                    const sidebar = document.getElementById('sidebar');
+                    sidebar.classList.remove('mobile-open');
+                    overlay.classList.remove('active');
+                });
+            }
+            
+            // TOC links
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('.toc a')) {
+                    const sidebar = document.getElementById('sidebar');
+                    const overlay = document.getElementById('mobile-overlay');
+                    sidebar.classList.remove('mobile-open');
+                    overlay.classList.remove('active');
+                }
+            });
+            
+            // Highlight code after page load
+            setTimeout(() => {
+                if (typeof Prism !== 'undefined') {
+                    Prism.highlightAll();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
